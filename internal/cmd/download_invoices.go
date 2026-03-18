@@ -25,7 +25,7 @@ var downloadInvoicesCmd = &cobra.Command{
 出力ディレクトリが存在しない場合は自動的に作成されます。
 
 使用例:
-  mfk -c 5 download-invoices 2024-09-01 2025-09-30 ~/Downloads/mfk`,
+  mfk-usecase -c 5 download-invoices 2024-09-01 2025-09-30 ~/Downloads/mfk-usecase`,
 	Args: cobra.ExactArgs(3),
 	RunE: runDownloadInvoices,
 }

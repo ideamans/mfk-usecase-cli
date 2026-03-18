@@ -1,10 +1,10 @@
-# MoneyForward Kessai CLI Tool (mfk)
+# MoneyForward Kessai CLI Tool (mfk-usecase)
 
 マネーフォワードケッサイAPIを操作するコマンドラインツール
 
 ## 概要
 
-`mfk`は、マネーフォワードケッサイのAPIを効率的に操作するためのCLIツールです。
+`mfk-usecase`は、マネーフォワードケッサイのAPIを効率的に操作するためのCLIツールです。
 現在は請求書のダウンロード機能を提供していますが、今後さらに機能を拡張予定です。
 
 ## 主な機能
@@ -53,21 +53,21 @@ make help
 ### 方法2: 手動ビルド
 
 ```bash
-go build -o mfk ./cmd/main.go
+go build -o mfk-usecase ./cmd/main.go
 
 # 手動でインストールする場合
-sudo cp mfk /usr/local/bin/
-sudo chmod 755 /usr/local/bin/mfk
+sudo cp mfk-usecase /usr/local/bin/
+sudo chmod 755 /usr/local/bin/mfk-usecase
 ```
 
 ### インストール後の確認
 
 ```bash
-# どこからでもmfkコマンドが使えるようになります
-which mfk
-# /usr/local/bin/mfk
+# どこからでもmfk-usecaseコマンドが使えるようになります
+which mfk-usecase
+# /usr/local/bin/mfk-usecase
 
-mfk --help
+mfk-usecase --help
 ```
 
 ## 設定
@@ -79,16 +79,16 @@ APIキーは以下の3つの方法で指定できます（優先順位の高い�
 #### 1. コマンドラインオプション（最優先）
 
 ```bash
-./mfk --api-key YOUR_API_KEY download-invoice 2024-09-01 2024-09-30 ./invoices
+./mfk-usecase --api-key YOUR_API_KEY download-invoice 2024-09-01 2024-09-30 ./invoices
 # または短縮形
-./mfk -k YOUR_API_KEY download-invoice 2024-09-01 2024-09-30 ./invoices
+./mfk-usecase -k YOUR_API_KEY download-invoice 2024-09-01 2024-09-30 ./invoices
 ```
 
 #### 2. 環境変数
 
 ```bash
 export MFK_API_KEY=your_api_key_here
-./mfk download-invoice 2024-09-01 2024-09-30 ./invoices
+./mfk-usecase download-invoice 2024-09-01 2024-09-30 ./invoices
 ```
 
 #### 3. .envファイル
@@ -124,7 +124,7 @@ MFK_API_KEY=your_api_key_here
 
 **書式:**
 ```bash
-./mfk [グローバルオプション] download-invoice [オプション] <開始日> <終了日> <出力ディレクトリ>
+./mfk-usecase [グローバルオプション] download-invoice [オプション] <開始日> <終了日> <出力ディレクトリ>
 ```
 
 **オプション:**
@@ -141,42 +141,42 @@ MFK_API_KEY=your_api_key_here
 #### 例1: 基本的な使い方（.envファイルからAPIキーを読み込み）
 
 ```bash
-./mfk download-invoice 2024-09-01 2024-09-30 ~/Downloads/mfk
+./mfk-usecase download-invoice 2024-09-01 2024-09-30 ~/Downloads/mfk-usecase
 ```
 
 #### 例2: APIキーをコマンドラインで指定
 
 ```bash
-./mfk -k YOUR_API_KEY download-invoice 2024-09-01 2024-09-30 ./invoices
+./mfk-usecase -k YOUR_API_KEY download-invoice 2024-09-01 2024-09-30 ./invoices
 ```
 
 #### 例3: 並列数を指定してダウンロード
 
 ```bash
-./mfk -c 10 download-invoice 2024-09-01 2024-09-30 ./invoices
+./mfk-usecase -c 10 download-invoice 2024-09-01 2024-09-30 ./invoices
 ```
 
 #### 例4: APIキーと並列数の両方を指定
 
 ```bash
-./mfk -k YOUR_API_KEY download-invoice -c 3 2024-09-01 2024-09-30 ./invoices
+./mfk-usecase -k YOUR_API_KEY download-invoice -c 3 2024-09-01 2024-09-30 ./invoices
 ```
 
 #### 例5: 環境変数でAPIキーを設定
 
 ```bash
 export MFK_API_KEY=your_api_key_here
-./mfk download-invoice 2025-01-01 2025-12-31 ~/Documents/invoices-2025
+./mfk-usecase download-invoice 2025-01-01 2025-12-31 ~/Documents/invoices-2025
 ```
 
 #### 例6: ヘルプの表示
 
 ```bash
 # 全体のヘルプ
-./mfk --help
+./mfk-usecase --help
 
 # download-invoiceコマンドのヘルプ
-./mfk download-invoice --help
+./mfk-usecase download-invoice --help
 ```
 
 ### 日付の形式
@@ -343,13 +343,13 @@ make help
 ```bash
 # ビルドしたバイナリでテスト
 make build
-./mfk download-invoice 2023-06-28 2023-06-28 ./tmp
+./mfk-usecase download-invoice 2023-06-28 2023-06-28 ./tmp
 
 # 並列数を変えてテスト
-./mfk -c 3 download-invoice 2023-06-01 2023-08-31 ./tmp
+./mfk-usecase -c 3 download-invoice 2023-06-01 2023-08-31 ./tmp
 
 # APIキーを指定してテスト
-./mfk -k YOUR_API_KEY download-invoice 2023-06-28 2023-06-28 ./tmp
+./mfk-usecase -k YOUR_API_KEY download-invoice 2023-06-28 2023-06-28 ./tmp
 ```
 
 ### 開発ワークフロー
@@ -360,13 +360,13 @@ make build
 make build
 
 # 3. テスト実行
-./mfk download-invoice 2023-06-28 2023-06-28 ./tmp
+./mfk-usecase download-invoice 2023-06-28 2023-06-28 ./tmp
 
 # 4. 問題なければインストール
 make install
 
 # 5. システム全体でテスト
-mfk download-invoice 2023-06-28 2023-06-28 ~/Downloads/test
+mfk-usecase download-invoice 2023-06-28 2023-06-28 ~/Downloads/test
 ```
 
 ## 技術詳細
@@ -415,7 +415,7 @@ APIキーが正しくない、または期限切れの可能性があります�
 並列数を増やすことで高速化できます。ただし、API側のレート制限に注意してください：
 
 ```bash
-./mfk -c 10 download-invoice 2024-09-01 2024-09-30 ./invoices
+./mfk-usecase -c 10 download-invoice 2024-09-01 2024-09-30 ./invoices
 ```
 
 ### "API rate limit exceeded" と表示される
@@ -423,5 +423,5 @@ APIキーが正しくない、または期限切れの可能性があります�
 並列数が多すぎます。`-c`オプションで並列数を減らしてください：
 
 ```bash
-./mfk -c 1 download-invoice 2024-09-01 2024-09-30 ./invoices
+./mfk-usecase -c 1 download-invoice 2024-09-01 2024-09-30 ./invoices
 ```

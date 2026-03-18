@@ -4,7 +4,7 @@
 .DEFAULT_GOAL := help
 
 # バイナリ名
-BINARY_NAME := mfk
+BINARY_NAME := mfk-usecase
 INSTALL_PATH := /usr/local/bin
 
 # ビルド
@@ -47,7 +47,7 @@ tidy: ## go mod tidyを実行
 	@echo "Dependencies tidied."
 
 # バージョン確認
-version: ## インストールされているmfkのバージョンを確認
+version: ## インストールされているmfk-usecaseのバージョンを確認
 	@if [ -f "$(INSTALL_PATH)/$(BINARY_NAME)" ]; then \
 		echo "Installed: $(INSTALL_PATH)/$(BINARY_NAME)"; \
 		ls -lh $(INSTALL_PATH)/$(BINARY_NAME); \

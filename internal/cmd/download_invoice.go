@@ -19,7 +19,7 @@ var downloadInvoiceCmd = &cobra.Command{
 出力ディレクトリが存在しない場合は自動的に作成されます。
 
 使用例:
-  mfk download-invoice IN_XXXXXXXXXXXXX ~/Downloads/mfk`,
+  mfk-usecase download-invoice IN_XXXXXXXXXXXXX ~/Downloads/mfk-usecase`,
 	Args: cobra.ExactArgs(2),
 	RunE: runDownloadInvoice,
 }

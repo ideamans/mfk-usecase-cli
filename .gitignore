@@ -1,5 +1,5 @@
 # Binaries
-mfk
+mfk-usecase
 *.exe
 *.dll
 *.so
@@ -37,4 +37,4 @@ tmp/
 .DS_Store
 Thumbs.db
 
-mfk
+mfk-usecase

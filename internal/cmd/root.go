@@ -9,7 +9,7 @@ var (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "mfk",
+	Use:   "mfk-usecase",
 	Short: "マネーフォワードケッサイ CLIツール",
 	Long:  "マネーフォワードケッサイAPIを操作するためのコマンドラインツール",
 }
