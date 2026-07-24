@@ -8,7 +8,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/miyanaga/moneyforward-kessai-invoice-downloader-v2/internal/mfkessai"
+	"github.com/ideamans/mfk-usecase-cli/internal/mfkessai"
 )
 
 // Downloader handles concurrent invoice downloads
