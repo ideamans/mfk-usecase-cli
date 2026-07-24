@@ -1,0 +1,13 @@
+{
+  "name": "mfk-usecase-cli",
+  "description": "Adds /mfk-usecase-usage and /mfk-usecase-install skills for bulk-downloading Money Forward Kessai (マネーフォワードケッサイ) invoice PDFs for a date range or a single invoice id.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ideamans Inc.",
+    "email": "support@ideamans.com"
+  },
+  "homepage": "https://github.com/ideamans/mfk-usecase-cli",
+  "repository": "https://github.com/ideamans/mfk-usecase-cli",
+  "license": "MIT",
+  "keywords": ["money-forward", "kessai", "invoice", "pdf", "download", "cli", "llm"]
+}

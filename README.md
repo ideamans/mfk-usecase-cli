@@ -70,6 +70,32 @@ which mfk-usecase
 mfk-usecase --help
 ```
 
+## AIエージェントから使う
+
+`mfk-usecase llm` でAIエージェント向けの詳細リファレンスを出力します。認証、
+位置引数の順序、日付形式、姉妹CLI [mfk-cli](https://github.com/ideamans/mfk-cli)
+との使い分けまでを網羅しています。コマンドカタログは cobra の定義から生成される
+ため実装と乖離せず、バイナリに埋め込まれているのでオフラインでも動作します。
+
+```bash
+mfk-usecase llm                  # Markdown
+mfk-usecase llm --format json    # 章ごとのJSON配列
+```
+
+Claude Code ではプラグインを導入すると `/mfk-usecase-usage` と
+`/mfk-usecase-install` が使えます。
+
+```
+/plugin marketplace add ideamans/claude-public-plugins
+/plugin install mfk-usecase-cli@ideamans-plugins
+```
+
+同じスキルは Copilot や Cursor など Agent Skills 対応ホストでも利用できます。
+
+```bash
+gh skill install ideamans/mfk-usecase-cli/plugins/mfk-usecase-cli/skills/mfk-usecase-usage --agent copilot
+```
+
 ## 設定
 
 ### APIキーの設定

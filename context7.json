@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "mfk-usecase — Money Forward Kessai invoice downloader",
+  "description": "A task-oriented CLI that bulk-downloads Money Forward Kessai (マネーフォワードケッサイ) invoice PDFs: search a date range or address one invoice id, obtain signed URLs and download in parallel into a directory. A companion to the general-purpose mfk CLI, which is the one to use for querying MFK data as JSON. The full agent reference is embedded in the binary behind `mfk-usecase llm`.",
+  "folders": ["internal/llmdocs"],
+  "excludeFolders": ["plugins", ".github"],
+  "rules": [
+    "This CLI only downloads invoice PDFs. To query invoices, customers, credit or payouts as data, use the mfk CLI (github.com/ideamans/mfk-cli) instead — reaching for this one to read amounts or statuses is the wrong tool.",
+    "All arguments are positional and order matters: `download-invoices <start> <end> <output-dir>` takes exactly three, `download-invoice <invoice-id> <output-dir>` exactly two. They are not flags.",
+    "Dates must be YYYY-MM-DD. Slash-separated dates are rejected.",
+    "Invoice ids look like IN_XXXXXXXXXXXXX and must come from real data — never construct one. `mfk billings qualified` lists them.",
+    "The API key resolves as --api-key first, then the MFK_API_KEY environment variable. Prefer the environment variable: a key passed on the command line is recorded in shell history and visible in the process list.",
+    "-c sets download concurrency and defaults to 5. Raising it only adds load on the API; the default is appropriate for normal use.",
+    "The output directory is created if missing and ~ is expanded. Repeated runs into the same directory accumulate files, so confirm the destination before running.",
+    "Progress is printed as human-readable log lines; there is no JSON output. Verify results by counting the downloaded PDFs rather than parsing the log.",
+    "The complete reference is embedded in the binary: `mfk-usecase llm` (Markdown) or `mfk-usecase llm --format json`."
+  ]
+}

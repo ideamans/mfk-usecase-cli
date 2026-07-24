@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/ideamans/mfk-usecase-cli/internal/mfkessai"
 	"github.com/joho/godotenv"
-	"github.com/miyanaga/moneyforward-kessai-invoice-downloader-v2/internal/mfkessai"
 	"github.com/spf13/cobra"
 )
 
